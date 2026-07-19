@@ -66,14 +66,19 @@
   .standfirst { font-family: var(--serif); font-size: var(--fs-md); line-height: 1.5; color: var(--text-mute); max-width: 58ch; text-wrap: pretty; }
 
   /* ---- tabs ---- */
-  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--rule); margin-bottom: 40px; flex-wrap: wrap; }
-  .tab {
-    appearance: none; background: none; border: 1px solid transparent; border-bottom: none;
-    font-family: var(--mono); font-size: var(--fs-sm);
-    color: var(--text-mute); padding: 11px 17px; cursor: pointer;
-    border-radius: 3px 3px 0 0; margin-bottom: -1px; transition: color .2s var(--ease);
+  /* The bar wraps to two rows on narrow screens, so the selected tab carries a full
+     border instead of notching into the rule. A seam only lines up on the last row. */
+  .tabs {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 40px;
   }
-  .tab:hover { color: var(--text); }
+  .tab {
+    appearance: none; background: none; border: 1px solid transparent;
+    font-family: var(--mono); font-size: var(--fs-sm);
+    color: var(--text-mute); padding: 10px 16px; cursor: pointer;
+    border-radius: 3px; transition: color .2s var(--ease), background .2s var(--ease);
+  }
+  .tab:hover { color: var(--text); background: var(--surface-2); }
   .tab[aria-selected="true"] {
     background: var(--surface); border-color: var(--rule); color: var(--text); font-weight: 600;
   }
