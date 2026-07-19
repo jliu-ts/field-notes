@@ -1,0 +1,56 @@
+{
+  "max_prose_chars": 1800,
+  "smells": [
+    {"pattern": "\\b(just|really|basically|simply|actually)\\b", "ignorecase": true, "label": "filler words"},
+    {"pattern": "\\b(cfg|impl|req|res|fn|obj|val)\\b", "ignorecase": false, "label": "invented abbreviations (tokenizer splits them the same: zero saved)"},
+    {"pattern": "\\b(Certainly|Of course|Happy to|Sure thing)\\b", "ignorecase": false, "label": "pleasantries"}
+  ],
+  "emoji": {
+    "✅": "done / passed",
+    "⏳": "running / waiting",
+    "🔲": "user's move",
+    "🚧": "blocked, unblocks agent action",
+    "⚠️": "risk / caveat",
+    "❌": "failed / stop",
+    "🧪": "test / validation",
+    "🚀": "deploy / release / merge",
+    "🧠": "learning",
+    "📘": "docs",
+    "📈": "leverage / compounding pick",
+    "🏗️": "~/.claude structural finding: surfaced proactively, not asked for",
+    "➡️": "the one next action, always last"
+  },
+  "option_categories": {
+    "📈": "leverage: compounds, builds the system",
+    "🧠": "loop: hardens the self-learning closed loop",
+    "🔒": "risk: closes a security or reliability gap",
+    "🚀": "ship: a concrete deliverable",
+    "🧹": "hygiene: cleanup, debt, drift",
+    "🅿️": "park: externalize to Linear (work-state), Notion (spec/strategy), or Obsidian (decision), then stop"
+  },
+  "domain_tags": {
+    "🛠️": "agent skills (~/.claude/skills/)",
+    "🤖": "subagent definitions (~/.claude/agents/)",
+    "🪝": "hooks (~/.claude/hooks/)",
+    "📏": "rules (~/.claude/rules/)",
+    "🔌": "plugins (~/.claude/plugins/)",
+    "🗂️": "projects (~/.claude/projects/ — memory, transcripts, tool-results)",
+    "⌘": "commands (~/.claude/commands/ — slash commands)",
+    "🕰️": "file history (~/.claude/file-history/ — pre-edit snapshots)",
+    "🔀": "workflows (~/.claude/workflows/ — named/saved workflows)",
+    "💾": "agent memory (~/.claude/agent-memory/<agent>/ — subagent persistent memory)",
+    "🎨": "themes (~/.claude/themes/)",
+    "🗺️": "plans (~/.claude/plans/ — plan-mode files)",
+    "📖": "CLAUDE.md (user-global instructions, loaded every session)",
+    "⚙️": "settings.json (theme, model, permissions, hooks, env)",
+    "⌨️": "keybindings.json (custom keyboard shortcuts)",
+    "📜": "history.jsonl (every prompt typed, timestamped — drives up-arrow recall)",
+    "🎭": "output-styles (custom system-prompt sections)",
+    "📸": "shell-snapshots (aliases/functions captured at startup)"
+  },
+  "destination_tags": {
+    "🎫": "Linear (work-state, ticket — dedup existing first)",
+    "🗒️": "Notion (product spec / strategy)",
+    "💎": "Obsidian (decision that outlives the repo)"
+  }
+}
